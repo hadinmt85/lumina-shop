@@ -54,16 +54,16 @@ export function ProductCarousel({ products, trailing }: { products: Product[]; t
         <>
           <button
             type="button"
-            onClick={() => scroll(1)}
-            aria-label="محصولات بعدی"
+            onClick={() => scroll(-1)}
+            aria-label="محصولات قبلی"
             className="absolute -start-2 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line bg-surface text-ink shadow-card transition hover:bg-surface3 lg:grid"
           >
             <Icon name="chevronRight" size={17} />
           </button>
           <button
             type="button"
-            onClick={() => scroll(-1)}
-            aria-label="محصولات قبلی"
+            onClick={() => scroll(1)}
+            aria-label="محصولات بعدی"
             className="absolute -end-2 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line bg-surface text-ink shadow-card transition hover:bg-surface3 lg:grid"
           >
             <Icon name="chevronLeft" size={17} />

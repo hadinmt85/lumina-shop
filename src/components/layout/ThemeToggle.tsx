@@ -27,7 +27,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       aria-label={dark ? "حالت روشن" : "حالت تیره"}
       title={dark ? "حالت روشن" : "حالت تیره"}
-      className={`grid h-9 w-9 place-items-center rounded-full border border-line bg-surface text-inksoft transition hover:bg-surface3 hover:text-ink ${className}`}
+      className={`grid h-10 w-10 place-items-center rounded-full text-ink transition hover:bg-surface3 ${className}`}
     >
       {mounted && dark ? <Icon name="sun" size={18} /> : <Icon name="moon" size={18} />}
     </button>

@@ -124,7 +124,6 @@ export function Header() {
               <Icon name="phone" size={13} />
               09120000000
             </a>
-            <ThemeToggle className="h-6 w-6 border-0 bg-transparent" />
           </div>
         </div>
       </div>
@@ -188,13 +187,7 @@ export function Header() {
                 <Icon name="search" size={21} />
               </button>
 
-              <Link
-                href="/login"
-                className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-ink hover:bg-surface3 sm:flex"
-              >
-                <Icon name="user" size={19} />
-                <span className="hidden lg:inline">ورود</span>
-              </Link>
+              <ThemeToggle />
 
               <Link
                 href="/wishlist"
@@ -217,6 +210,14 @@ export function Header() {
                   </span>
                 )}
               </button>
+
+              <Link
+                href="/login"
+                className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-ink hover:bg-surface3 sm:flex"
+              >
+                <Icon name="user" size={19} />
+                <span className="hidden lg:inline">ورود</span>
+              </Link>
             </div>
           </div>
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Icon, type IconName } from "@/components/ui/Icons";
+import { Icon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { useStore } from "@/components/providers/StoreProvider";
@@ -17,13 +17,6 @@ const nav: { label: string; href: string; mega?: boolean }[] = [
   { label: "برندها", href: "/brands" },
   { label: "وبلاگ", href: "/blog" },
   { label: "پیگیری سفارشات", href: "/track-order" },
-];
-
-const tickerItems: { icon: IconName; text: string; color: string }[] = [
-  { icon: "gift", text: "خرید ۴ قسطی با ترب‌پی", color: "#38bdf8" },
-  { icon: "card", text: "خرید ۴ قسطی با دیجی‌پی", color: "#f472b6" },
-  { icon: "percent", text: "خرید ۴ قسطی با اسنپ‌پی", color: "#34d399" },
-  { icon: "truck", text: "ارسال رایگان برای خرید بالای ۲ میلیون تومان", color: "#f59e0b" },
 ];
 
 export function Header() {
@@ -106,28 +99,6 @@ export function Header() {
 
   return (
     <>
-      {/* announcement */}
-      <div className="relative overflow-hidden border-b border-line bg-surface text-[12px] text-ink">
-        <div className="container-x flex h-8 items-center justify-between gap-3">
-          <div className="relative flex-1 overflow-hidden">
-            <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap">
-              {[...tickerItems, ...tickerItems, ...tickerItems].map((item, i) => (
-                <span key={i} className="flex items-center gap-1.5 text-muted">
-                  <Icon name={item.icon} size={14} style={{ color: item.color }} />
-                  {item.text}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <a href="tel:09120000000" className="hidden items-center gap-1 text-muted hover:text-ink sm:flex" dir="ltr">
-              <Icon name="phone" size={13} />
-              09120000000
-            </a>
-          </div>
-        </div>
-      </div>
-
       <header
         className={`sticky top-0 z-50 border-b border-line/70 bg-[var(--c-header)] backdrop-blur-xl transition-transform duration-300 ${
           hidden ? "-translate-y-full" : "translate-y-0"

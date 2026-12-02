@@ -688,7 +688,6 @@ export const products: Product[] = [
     ],
     colors: ["#8d6248", "#b98b6e", "#e5c1a6", "#a97c65", "#c18f74", "#d7a890", "#e8c3ae", "#f3d8c7"],
     soldOutColors: [3, 4, 5, 6, 7],
-    bestseller: true,
     stock: 21,
     summary: "کانسیلر با پوشش بالا و ماندگاری طولانی برای پنهان‌کردن تیرگی و لک.",
     specs: [

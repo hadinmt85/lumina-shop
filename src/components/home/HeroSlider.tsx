@@ -55,7 +55,7 @@ export function HeroSlider() {
           aria-label="اسلاید بعدی"
           className="absolute end-3 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-white/70 text-[#1b1b1b] shadow-sm backdrop-blur transition hover:bg-white sm:h-10 sm:w-10"
         >
-          <Icon name="chevronRight" size={18} />
+          <Icon name="chevronLeft" size={18} />
         </button>
         <button
           type="button"
@@ -63,7 +63,7 @@ export function HeroSlider() {
           aria-label="اسلاید قبلی"
           className="absolute start-3 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-white/70 text-[#1b1b1b] shadow-sm backdrop-blur transition hover:bg-white sm:h-10 sm:w-10"
         >
-          <Icon name="chevronLeft" size={18} />
+          <Icon name="chevronRight" size={18} />
         </button>
 
         <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/20 px-2.5 py-1.5 backdrop-blur">

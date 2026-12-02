@@ -51,23 +51,32 @@ export function ShopView({
   const [filtersOpen, setFiltersOpen] = useState(false);
   const perPage = 12;
 
-  const categoryOptions = useMemo(() => {
+  const categoryGroups = useMemo(() => {
     if (lockedCategory) {
       const rootSlug = lockedCategory.replace(/^\/+/, "").split("/")[0];
       const root = categories.find((c) => c.slug === rootSlug);
       if (!root) return [];
-      const opts: { href: string; title: string; depth: number }[] = [];
-      for (const c of root.children ?? []) {
-        opts.push({ href: c.href, title: c.title, depth: 0 });
-        for (const l of c.children ?? []) opts.push({ href: l.href, title: l.title, depth: 1 });
-      }
-      return opts;
+      return (root.children ?? []).map((c) => ({
+        href: c.href,
+        title: c.title,
+        children: (c.children ?? []).map((l) => ({ href: l.href, title: l.title })),
+      }));
     }
-    return categories.flatMap((c) => [
-      { href: c.href, title: c.title, depth: 0 },
-      ...(c.children ?? []).map((x) => ({ href: x.href, title: x.title, depth: 1 })),
-    ]);
+    return categories.map((c) => ({
+      href: c.href,
+      title: c.title,
+      children: (c.children ?? []).map((x) => ({ href: x.href, title: x.title })),
+    }));
   }, [lockedCategory]);
+
+  const categoryOptions = useMemo(
+    () =>
+      categoryGroups.flatMap((g) => [
+        { href: g.href, title: g.title, depth: 0 },
+        ...g.children.map((c) => ({ ...c, depth: 1 })),
+      ]),
+    [categoryGroups],
+  );
 
   const brandOptions = useMemo(() => {
     if (lockedBrand) return [];
@@ -140,27 +149,64 @@ export function ShopView({
         )}
       </div>
 
-      {categoryOptions.length > 0 && (
+      {categoryGroups.length > 0 && (
         <div className="border-t border-line pt-4">
           <p className="mb-2 text-xs font-bold text-ink">دسته‌بندی</p>
-          <div className={`space-y-1.5 overflow-y-auto pe-1 ${compactFilters ? "max-h-none" : "max-h-56"}`}>
-            {categoryOptions.map((c) => (
-              <label
-                key={c.href}
-                className={`flex cursor-pointer items-center gap-2 text-[12px] text-muted hover:text-ink ${c.depth ? "ps-4" : ""}`}
-              >
-                <input
-                  type="checkbox"
-                  checked={cats.includes(c.href)}
-                  onChange={(e) => {
-                    setCats((prev) => (e.target.checked ? [...prev, c.href] : prev.filter((x) => x !== c.href)));
-                    setPage(1);
-                  }}
-                  className="h-3.5 w-3.5 accent-[#c20000]"
-                />
-                {c.title}
-              </label>
-            ))}
+          <div className={`pe-1 ${compactFilters ? "max-h-none" : "max-h-[22rem]"} space-y-3 overflow-y-auto`}>
+            {categoryGroups.map((group) => {
+              const groupActive = cats.includes(group.href);
+              const groupCount = allProducts.filter((p) => matchesCategory(p, group.href)).length;
+              return (
+                <div key={group.href}>
+                  <label
+                    className={`flex cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-[12.5px] font-bold transition ${
+                      groupActive ? "bg-brandsoft text-strong" : "bg-surface2/80 text-ink hover:bg-surface2"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={groupActive}
+                      onChange={(e) => {
+                        setCats((prev) => (e.target.checked ? [...prev, group.href] : prev.filter((x) => x !== group.href)));
+                        setPage(1);
+                      }}
+                      className="h-3.5 w-3.5 accent-[#c20000]"
+                    />
+                    <span className="flex-1">{group.title}</span>
+                    <span className="rounded-full bg-surface px-1.5 py-0.5 text-[9px] font-normal text-subtle">
+                      {groupCount.toLocaleString("fa-IR")}
+                    </span>
+                  </label>
+
+                  {group.children.length > 0 && (
+                    <div className="ms-3 mt-1.5 space-y-1.5 border-s-2 border-line ps-3">
+                      {group.children.map((child) => {
+                        const childActive = cats.includes(child.href);
+                        return (
+                          <label
+                            key={child.href}
+                            className={`flex cursor-pointer items-center gap-2 text-[11.5px] transition ${
+                              childActive ? "font-medium text-strong" : "text-muted hover:text-ink"
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={childActive}
+                              onChange={(e) => {
+                                setCats((prev) => (e.target.checked ? [...prev, child.href] : prev.filter((x) => x !== child.href)));
+                                setPage(1);
+                              }}
+                              className="h-3 w-3 accent-[#c20000]"
+                            />
+                            {child.title}
+                          </label>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       )}

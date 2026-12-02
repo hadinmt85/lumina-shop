@@ -390,3 +390,68 @@ html.dark ::-webkit-scrollbar-thumb {
   border-radius: 0.75rem;
   margin: 1rem 0;
 }
+
+/* ---------- floating petals background ---------- */
+.petal-bg {
+  overflow: hidden;
+}
+.petal-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(45% 34% at 10% 6%, rgba(255, 205, 198, 0.38), transparent 70%),
+    radial-gradient(40% 30% at 92% 14%, rgba(255, 224, 198, 0.3), transparent 70%),
+    radial-gradient(52% 38% at 48% 102%, rgba(255, 212, 222, 0.26), transparent 70%);
+}
+.petal {
+  position: absolute;
+  bottom: -14vh;
+  left: var(--x);
+  width: calc(var(--s) * 1.15);
+  height: calc(var(--s) * 0.66);
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, #ffc4ba 0%, #e39a8c 100%);
+  opacity: 0;
+  filter: blur(0.25px);
+  box-shadow: 0 3px 8px rgba(180, 110, 100, 0.08);
+  animation: petalRise var(--d) linear infinite;
+  animation-delay: var(--delay);
+  will-change: transform, opacity;
+}
+.petal-soft {
+  filter: blur(3px);
+  background: linear-gradient(135deg, #ffc9c0, #e8b4a2);
+  box-shadow: none;
+}
+@keyframes petalRise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  8% {
+    opacity: calc(var(--o) * 1.25);
+  }
+  85% {
+    opacity: calc(var(--o) * 1.25);
+  }
+  100% {
+    transform: translate3d(var(--drift), -120vh, 0) rotate(300deg) scale(1.08);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .petal:nth-child(n + 15) {
+    display: none;
+  }
+  .petal-soft {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal {
+    animation: none !important;
+    display: none;
+  }
+}

@@ -129,7 +129,7 @@ export function BrandsGrid({ count = 12 }: { count?: number }) {
         >
           <span className="flex min-w-0 items-center gap-2.5">
             <span
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[13px] font-bold text-ink/70"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[13px] font-bold text-[#3a2f2b]"
               style={{ background: ["#ffe3e6", "#e6efff", "#e8f7ef", "#fff2dd", "#f0e9ff", "#e7f6f6"][i % 6] }}
             >
               {b.nameEn.slice(0, 1)}

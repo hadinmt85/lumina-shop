@@ -275,7 +275,7 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
                   className="mb-3 flex items-center gap-2 text-sm font-bold text-ink hover:text-strong"
                 >
                   <span
-                    className="grid h-7 w-7 place-items-center rounded-full text-[11px] font-bold text-ink/70"
+                    className="grid h-7 w-7 place-items-center rounded-full text-[11px] font-bold text-[#3a2f2b]"
                     style={{ background: cat.tint }}
                   >
                     <Icon name="flower" size={14} />

@@ -64,7 +64,7 @@ export function BrandsDirectory() {
                 className="group flex items-start gap-3 rounded-[1.4rem] border border-line bg-surface p-3.5 shadow-card transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-float"
               >
                 <span
-                  className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-black text-ink/70"
+                  className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-black text-[#3a2f2b]"
                   style={{ background: ["#ffe3e6", "#e6efff", "#e8f7ef", "#fff2dd", "#f0e9ff", "#e7f6f6"][i % 6] }}
                 >
                   {b.nameEn.slice(0, 1)}

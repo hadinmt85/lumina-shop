@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
   description:
     "خرید آنلاین لوازم آرایشی، مراقبت پوست، مو و بدن از برندهای اصل با ضمانت اصالت کالا و ارسال سریع — فروشگاه لومینا.",
-  metadataBase: new URL("https://lumina.ir"),
+  metadataBase: new URL("https://lumina-shop-phi.vercel.app"),
   keywords: ["لوازم آرایشی", "مراقبت پوست", "فروشگاه آنلاین", "لومینا", "cosmetics"],
   openGraph: {
     title: "لومینا | فروشگاه اینترنتی لوازم آرایشی و بهداشتی",
@@ -22,6 +22,21 @@ export const metadata: Metadata = {
     locale: "fa_IR",
     siteName: "لومینا",
     type: "website",
+    url: "/",
+    images: [
+      {
+        url: "/og/lumina-og.png",
+        width: 1200,
+        height: 630,
+        alt: "لومینا | فروشگاه اینترنتی لوازم آرایشی و بهداشتی",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "لومینا | فروشگاه اینترنتی لوازم آرایشی و بهداشتی",
+    description: "خرید آنلاین لوازم آرایشی، مراقبت پوست، مو و بدن از برندهای اصل با ضمانت اصالت کالا و ارسال سریع.",
+    images: ["/og/lumina-og.png"],
   },
 };
 

@@ -33,6 +33,7 @@ export type Product = {
   expiring?: boolean;
   bestseller?: boolean;
   colors?: string[];
+  soldOutColors?: number[];
   shades?: { name: string; hex: string }[];
   volume?: string;
   origin?: string;
@@ -668,23 +669,32 @@ export const products: Product[] = [
   },
   {
     slug: "concealer-revolution-revolution",
-    name: "کانسیلر رولوشن",
-    nameEn: "Revolution Concealer",
+    name: "کانسیلر رولوشن Revolution",
+    nameEn: "Revolution Conceal & Define Concealer",
     brand: "revolution",
     category: "کانسیلر",
     categoryHref: "/cosmetic/face-makeup/concealer",
     root: "cosmetic",
     price: 2310000,
-    rating: 4.1,
-    reviews: 25,
-    image: `${P}/revolution-concealer.jpg`,
-    colors: ["#f3d8c7", "#e8c3ae", "#d7a890", "#c18f74", "#a97c65"],
+    oldPrice: 2720000,
+    image: `${P}/revolution-1.jpg`,
+    images: [
+      `${P}/revolution-1.jpg`,
+      `${P}/revolution-2.jpg`,
+      `${P}/revolution-3.jpg`,
+      `${P}/revolution-4.jpg`,
+      `${P}/revolution-5.jpg`,
+      `${P}/revolution-6.jpg`,
+    ],
+    colors: ["#8d6248", "#b98b6e", "#e5c1a6", "#a97c65", "#c18f74", "#d7a890", "#e8c3ae", "#f3d8c7"],
+    soldOutColors: [3, 4, 5, 6, 7],
     bestseller: true,
     stock: 21,
     summary: "کانسیلر با پوشش بالا و ماندگاری طولانی برای پنهان‌کردن تیرگی و لک.",
     specs: [
       { label: "برند", value: "Revolution" },
       { label: "حجم", value: "۶ میلی‌لیتر" },
+      { label: "نوع پوست", value: "همه انواع پوست" },
       { label: "کشور سازنده", value: "انگلستان" },
     ],
   },

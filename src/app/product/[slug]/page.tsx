@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProductGallery, ProductPurchase, ProductTabs } from "@/components/product/ProductClient";
+import { ProductGallery } from "@/components/product/ProductGallery";
+import { ProductInfo } from "@/components/product/ProductInfo";
+import { ProductAbout } from "@/components/product/ProductAbout";
+import { ProductSuggestions } from "@/components/product/ProductSuggestions";
+import { ProductReviews } from "@/components/product/ProductReviews";
 import { Breadcrumb } from "@/components/home/HomeSections";
-import { ProductCard } from "@/components/catalog/ProductCard";
-import { SectionHead } from "@/components/ui/SectionHead";
-import { categories, getProduct, products, relatedProducts, type CategoryNode } from "@/data/site";
+import { categories, getProduct, products, type CategoryNode } from "@/data/site";
 
 function trail(href: string) {
   const parts = href.split("/").filter(Boolean);
@@ -42,58 +44,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const product = getProduct(slug);
   if (!product) notFound();
 
-  const related = relatedProducts(product, 6);
-
   return (
-    <div className="container-x py-4 sm:py-6">
+    <div className="container-x py-4 pb-24 sm:py-6 lg:pb-6">
       <Breadcrumb items={[...trail(product.categoryHref), { label: product.name }]} />
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,430px)_1fr] lg:items-start lg:gap-7">
+      <div className="grid gap-5 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-start md:gap-6 lg:gap-8">
         <ProductGallery product={product} />
-        <div className="min-w-0">
-          <div className="rounded-[1.75rem] border border-line bg-surface p-4 shadow-card sm:p-5">
-            <ProductPurchase product={product} />
-          </div>
-
-          {product.expiring && (
-            <div className="mt-3 flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-[11.5px] leading-5 text-amber-800 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
-              <IconAlert />
-              <span>
-                تاریخ انقضای این محصول <b>{product.specs?.find((s) => s.label === "تاریخ انقضا")?.value ?? "نزدیک است"}</b> است؛
-                بنابراین با تخفیف ویژه عرضه می‌شود. کیفیت محصول تا تاریخ درج‌شده تضمین می‌شود.
-              </span>
-            </div>
-          )}
-        </div>
+        <ProductInfo product={product} />
       </div>
 
-      <ProductTabs product={product} />
-
-      {related.length > 0 && (
-        <section className="mt-8">
-          <SectionHead
-            title="پیشنهادات مشابه"
-            subtitle="محصولاتی که مشتریان همراه این کالا خریداری می‌کنند"
-            href={product.categoryHref}
-            icon="sparkles"
-            iconColor="#8b5cf6"
-          />
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-6">
-            {related.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
-        </section>
-      )}
+      <ProductAbout product={product} />
+      <ProductSuggestions product={product} />
+      <ProductReviews product={product} />
     </div>
-  );
-}
-
-function IconAlert() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="mt-0.5 shrink-0" aria-hidden>
-      <path d="M12 3 2.5 20h19L12 3Z" strokeLinejoin="round" />
-      <path d="M12 9v5M12 17.5v.5" strokeLinecap="round" />
-    </svg>
   );
 }

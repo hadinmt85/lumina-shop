@@ -8,3 +8,6 @@ next-env.d.ts
 shots
 .chrome-profile*
 .vercel
+
+.vercel
+.env*

@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Laroje — Brand Exploration</title>
+<style>
+  @font-face { font-family: Vazirmatn; src: url('/fonts/Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+  @font-face { font-family: Vazirmatn; src: url('/fonts/Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Vazirmatn; src: url('/fonts/Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: Vazirmatn; src: url('/fonts/SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: Vazirmatn; src: url('/fonts/Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+  :root{
+    --ink:#14110f;
+    --ink-2:#3a332e;
+    --muted:#8a7f75;
+    --cream:#f6f0e8;
+    --cream-2:#efe5d8;
+    --line:rgba(20,17,15,.14);
+    --gold:#c7a24a;
+    --rose:#e8b4a2;
+    --white:#fffdf9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:Vazirmatn, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{width:1600px;margin:0 auto;padding:44px 64px 72px}
+  .latin{font-family:"DM Sans", "Poppins", Vazirmatn, sans-serif;letter-spacing:.34em;text-transform:uppercase}
+  .tiny-latin{font-family:"DM Sans", "Poppins", Vazirmatn, sans-serif;letter-spacing:.24em;text-transform:uppercase;font-size:10px}
+  .rule{height:1px;background:var(--line);width:100%}
+
+  /* ---------- top ---------- */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:20px}
+  .top .brandmark{display:flex;align-items:center;gap:12px}
+  .top .brandmark img{height:26px;width:auto;filter:contrast(1.1)}
+  .top .meta{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:11px}
+  .top .meta b{color:var(--ink);font-weight:600}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;padding:46px 0 52px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .hero-right{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-right:8px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin-bottom:34px}
+  .eyebrow i{display:block;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .hero-lock{display:flex;align-items:center;gap:24px}
+  .hero-mark{width:88px;height:88px;color:var(--ink);flex:0 0 auto}
+  .hero-word{font-size:82px;font-weight:700;line-height:1;letter-spacing:-.03em;margin:0;padding-top:6px}
+  .hero-latin{margin:16px 0 0 0;font-size:12px;letter-spacing:.62em;color:var(--ink-2)}
+  .hero-tag{margin:22px 0 0 0;font-size:16px;color:var(--muted);font-weight:300}
+  .hero-sub{margin:34px 0 0 0;font-size:13.5px;line-height:2.1;color:var(--ink-2);max-width:520px}
+  .hero-sub b{font-weight:600;color:var(--ink)}
+  .chips{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+  .chip{font-size:11px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.35)}
+
+  .hero-left{display:flex;flex-direction:column;gap:16px}
+  .variations{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .var{border:1px solid var(--line);border-radius:18px;background:var(--white);min-height:186px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+  .var.dark{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .var.rose{background:linear-gradient(140deg,#f3d3c9,#f8e7df);border-color:transparent}
+  .var .corner{position:absolute;top:12px;right:14px;font-size:9px;color:var(--muted)}
+  .var.dark .corner{color:rgba(246,240,232,.45)}
+  .var .mark{width:46px;height:46px}
+  .var .word{font-size:23px;font-weight:700;letter-spacing:-.02em}
+  .var .lat{font-size:8px;letter-spacing:.45em}
+  .palette-strip{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(255,255,255,.32)}
+  .dot{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(20,17,15,.16)}
+  .palette-strip span{font-size:10.5px;color:var(--muted);margin-right:2px}
+  .palette-strip strong{font-size:11px;font-weight:600;color:var(--ink)}
+
+  /* ---------- section headers ---------- */
+  .section{padding:54px 0 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px}
+  .sec-head h2{font-size:27px;font-weight:700;letter-spacing:-.02em;margin:0}
+  .sec-head p{margin:8px 0 0 0;font-size:12px;color:var(--muted)}
+  .sec-head .index{font-size:11px;color:var(--muted)}
+  .sec-head .index b{color:var(--ink);font-size:12px}
+
+  /* ---------- logos grid ---------- */
+  .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .logo-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:26px 22px 20px;display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:274px}
+  .logo-card:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%, rgba(199,162,74,.07), transparent 60%);pointer-events:none}
+  .logo-card .top-row{display:flex;align-items:center;justify-content:space-between}
+  .logo-card .num{font-size:10px;color:var(--muted);letter-spacing:.16em}
+  .logo-card .dots{display:flex;gap:4px}
+  .logo-card .dots i{width:9px;height:9px;border-radius:50%}
+  .logo-card .mark-wrap{height:96px;display:flex;align-items:center;justify-content:center;margin:6px 0 2px}
+  .logo-card .mark{width:58px;height:58px}
+  .logo-card .name{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.3;margin:0;text-align:center}
+  .logo-card .lat{font-size:8.5px;letter-spacing:.42em;color:var(--muted);text-align:center;margin-top:4px}
+  .logo-card .tag{font-size:11px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.9}
+  .logo-card .foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+  .logo-card .foot span{font-size:9.5px;color:var(--muted)}
+
+  /* ---------- applications ---------- */
+  .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .app{background:rgba(255,255,255,.42);border:1px solid var(--line);border-radius:22px;padding:22px 18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:360px;position:relative;overflow:hidden}
+  .app:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(232,180,162,.35),transparent 70%);bottom:-90px;right:-60px;pointer-events:none}
+  .app .stage{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding:16px 0 24px;position:relative;z-index:1}
+  .app .cap{font-size:11.5px;font-weight:600;color:var(--ink);position:relative;z-index:1}
+  .app .cap small{display:block;font-weight:400;font-size:9.5px;color:var(--muted);margin-top:4px;letter-spacing:.06em}
+
+  .bag{width:212px;height:250px;border-radius:6px 6px 16px 16px;background:linear-gradient(145deg,#f1e6d7,#e9dccb);position:relative;box-shadow:0 26px 40px -26px rgba(20,17,15,.45), inset 0 0 0 1px rgba(20,17,15,.06);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+  .bag:before{content:"";position:absolute;top:-62px;left:50%;transform:translateX(-50%);width:104px;height:120px;border:11px solid #dbcbb6;border-bottom:none;border-radius:110px 110px 0 0}
+  .bag .mark{width:42px;height:42px;color:var(--ink)}
+  .bag .word{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .bag .lat{font-size:7.5px;letter-spacing:.5em;color:#7c6f62}
+
+  .box{width:190px;height:230px;border-radius:4px;background:linear-gradient(160deg,#1b1715,#0f0d0c);position:relative;box-shadow:0 30px 44px -24px rgba(20,17,15,.65);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--cream)}
+  .box:before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,var(--gold),#e3c67d,var(--gold))}
+  .box .mark{width:46px;height:46px;color:var(--gold)}
+  .box .word{font-size:25px;font-weight:600;letter-spacing:-.02em}
+  .box .lat{font-size:7.5px;letter-spacing:.5em;color:rgba(246,240,232,.5)}
+  .box .line{width:36px;height:1px;background:rgba(199,162,74,.55)}
+
+  .bizcard{width:286px;height:172px;border-radius:10px;background:linear-gradient(155deg,#1a1613,#100e0c);color:var(--cream);padding:20px 22px;position:relative;box-shadow:0 24px 38px -24px rgba(20,17,15,.6);display:flex;flex-direction:column;justify-content:space-between}
+  .bizcard .row{display:flex;align-items:center;justify-content:space-between}
+  .bizcard .mark{width:28px;height:28px;color:var(--gold)}
+  .bizcard .word{font-size:20px;font-weight:600}
+  .bizcard .lat{font-size:6.5px;letter-spacing:.42em;color:rgba(246,240,232,.5)}
+  .bizcard .info{font-size:8px;line-height:1.9;color:rgba(246,240,232,.62);letter-spacing:.02em}
+  .bizcard .goldline{width:22px;height:1px;background:var(--gold)}
+
+  .post{width:230px;height:288px;border-radius:14px;background:linear-gradient(150deg,#f6d9cf 0%,#efdcd2 42%,#f8efe6 100%);position:relative;overflow:hidden;box-shadow:0 26px 40px -26px rgba(20,17,15,.4);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+  .post:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid rgba(199,162,74,.45);top:-70px;right:-60px}
+  .post .mark{width:52px;height:52px;color:var(--ink)}
+  .post .word{font-size:28px;font-weight:700;letter-spacing:-.02em}
+  .post .tag{font-size:8.5px;color:#6f6257;letter-spacing:.02em}
+  .post .foot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:.36em;color:#8a7a6c}
+
+  /* ---------- identity ---------- */
+  .identity{display:grid;grid-template-columns:1.02fr .98fr;gap:16px;margin-top:54px}
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+  .panel h3{margin:0 0 18px 0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:500;font-family:"DM Sans",Vazirmatn,sans-serif}
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .swatch{border-radius:14px;overflow:hidden;border:1px solid rgba(20,17,15,.08)}
+  .swatch .color{height:88px}
+  .swatch .code{padding:8px 10px;background:var(--cream);font-size:9px;color:var(--ink-2);display:flex;flex-direction:column;gap:2px}
+  .swatch .code b{font-weight:600;font-size:9.5px;color:var(--ink)}
+  .type-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .type-row:last-child{border-bottom:none}
+  .type-row .label{font-size:10px;color:var(--muted);min-width:120px}
+  .type-row .sample-fa{font-size:26px;font-weight:600;line-height:1.4}
+  .type-row .sample-en{font-family:"DM Sans",Vazirmatn,sans-serif;font-size:22px;letter-spacing:.22em;font-weight:500}
+  .type-row .weights{font-size:10px;color:var(--muted);letter-spacing:.1em}
+  .voice{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .voice span{font-size:10.5px;padding:6px 11px;border-radius:999px;background:#f3ece1;color:var(--ink-2);border:1px solid var(--line)}
+
+  /* ---------- footer ---------- */
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+  .foot b{color:var(--ink);font-weight:600}
+
+  .note{margin-top:14px;font-size:10px;color:var(--muted);line-height:1.9}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- top -->
+  <div class="top">
+    <div class="brandmark">
+      <svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+        <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z"/>
+        <path d="M32 19 35.5 28.5 45 32 35.5 35.5 32 45 28.5 35.5 19 32 28.5 28.5Z" fill="currentColor" fill-opacity=".1" stroke-width="1.2"/>
+      </svg>
+      <span style="font-size:18px;font-weight:700;letter-spacing:-.02em">لومینا</span>
+      <span class="rule" style="width:1px;height:18px"></span>
+      <span class="tiny-latin" style="color:var(--muted)">Brand exploration</span>
+    </div>
+    <div class="meta">
+      <span>فروشگاه آرایشی و بهداشتی</span>
+      <span><b>۰۸</b> گزینه</span>
+      <span>آذر ۱۴۰۵</span>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <div class="hero">
+    <div class="hero-right">
+      <span class="eyebrow"><i></i> پیشنهاد اصلی</span>
+      <div class="hero-lock">
+        <svg class="hero-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+          <path d="M32 3.5 38.4 25.6 60.5 32 38.4 38.4 32 60.5 25.6 38.4 3.5 32 25.6 25.6Z" />
+          <path d="M32 18.5 35.6 28.4 45.5 32 35.6 35.6 32 45.5 28.4 35.6 18.5 32 28.4 28.4Z" fill="currentColor" fill-opacity=".07" stroke-width=".9"/>
+          <circle cx="32" cy="32" r="2.1" fill="currentColor" stroke="none"/>
+        </svg>
+        <div>
+          <h1 class="hero-word">لومینا</h1>
+          <div class="hero-latin">L U M I N A</div>
+        </div>
+      </div>
+      <p class="hero-tag">درخشش، از خودت شروع می‌شود</p>
+      <p class="hero-sub">
+        <b>لومینا</b> از ریشه‌ی لاتین <span class="latin" style="letter-spacing:.14em">lumen</span> به معنای نور و درخشش می‌آید؛
+        نامی کوتاه، تلفظ‌پذیر برای هر دو زبان فارسی و انگلیسی و هم‌نشین با نشان الماسی که
+        هم‌اکنون در لوگوی لاروژ حضور دارد. مناسب برای پوشش آرایش، مراقبت پوست و لوکس‌ترین خط محصول.
+      </p>
+      <div class="chips">
+        <span class="chip">مینیمال و لوکس</span>
+        <span class="chip">قابل تلفظ در فارسی و انگلیسی</span>
+        <span class="chip">هم‌خانواده با الماس فعلی</span>
+      </div>
+    </div>
+
+    <div class="hero-left">
+      <div class="variations">
+        <div class="var">
+          <span class="corner latin">Primary</span>
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z"/>
+            <path d="M32 19 35.5 28.5 45 32 35.5 35.5 32 45 28.5 35.5 19 32 28.5 28.5Z" fill="currentColor" fill-opacity=".08"/>
+          </svg>
+          <span class="word">لومینا</span>
+          <span class="lat">LUMINA</span>
+        </div>
+        <div class="var dark">
+          <span class="corner latin">On ink</span>
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" style="color:var(--gold)">
+            <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z"/>
+            <path d="M32 19 35.5 28.5 45 32 35.5 35.5 32 45 28.5 35.5 19 32 28.5 28.5Z" fill="currentColor" fill-opacity=".14"/>
+          </svg>
+          <span class="word">لومینا</span>
+          <span class="lat" style="color:rgba(246,240,232,.55)">LUMINA</span>
+        </div>
+        <div class="var rose">
+          <span class="corner latin">On rose</span>
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z"/>
+          </svg>
+          <span class="word">لومینا</span>
+          <span class="lat" style="color:#8a7062">LUMINA</span>
+        </div>
+        <div class="var">
+          <span class="corner latin">Icon</span>
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" style="width:64px;height:64px">
+            <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z"/>
+            <circle cx="32" cy="32" r="2.2" fill="currentColor" stroke="none"/>
+          </svg>
+          <span class="lat" style="color:var(--muted);font-size:8px">Mark only</span>
+        </div>
+      </div>
+
+      <div class="palette-strip">
+        <strong>پالت اصلی</strong>
+        <span class="dot" style="background:#14110f"></span>
+        <span class="dot" style="background:#f6f0e8"></span>
+        <span class="dot" style="background:#e8b4a2"></span>
+        <span class="dot" style="background:#c7a24a"></span>
+        <span class="dot" style="background:#fffdf9"></span>
+        <span style="margin-right:auto">Ink · Cream · Rose · Gold</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- logo concepts -->
+  <div class="section">
+    <div class="sec-head">
+      <div>
+        <h2>۸ نام، ۸ امضا</h2>
+        <p>هر گزینه با یک نشان هندسی مستقل، پالت اختصاصی و شعار کوتاه</p>
+      </div>
+      <div class="index"><b>01 — 08</b> / Logo concepts</div>
+    </div>
+
+    <div class="logos">
+
+      <!-- 1 lumina -->
+      <div class="logo-card">
+        <div class="top-row">
+          <span class="num">01</span>
+          <span class="dots"><i style="background:#14110f"></i><i style="background:#e8b4a2"></i><i style="background:#c7a24a"></i></span>
+        </div>
+        <div class="mark-wrap">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z"/>
+            <path d="M32 19 35.5 28.5 45 32 35.5 35.5 32 45 28.5 35.5 19 32 28.5 28.5Z" fill="currentColor" fill-opacity=".08"/>
+          </svg>
+        </div>
+        <h3 class="name">لومینا</h3>
+        <div class="lat">LUMINA</div>
+        <p class="tag">درخشش، از خودت شروع می‌شود</p>
+        <div class="foot"><span>آرایش و پوست</span><span>مینیمال / لوکس</span></div>
+      </div>
+
+      <!-- 2 mahoor -->
+      <div class="logo-card">
+        <div class="top-row">
+          <span class="num">02</span>
+          <span class="dots"><i style="background:#171422"></i><i style="background:#b9a7d6"></i><i style="background:#d4af37"></i></span>
+        </div>
+        <div class="mark-wrap">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M43 5a27 27 0 1 0 0 54A22 22 0 0 1 43 5Z" transform="translate(-4 0)"/>
+            <path d="M40 21.5 42 27l5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3 class="name">ماهور</h3>
+        <div class="lat">MAHOOR</div>
+        <p class="tag">زیبایی به روشنی ماه</p>
+        <div class="foot"><span>شبانه / لوکس</span><span>هلال + ستاره</span></div>
+      </div>
+
+      <!-- 3 rozane -->
+      <div class="logo-card">
+        <div class="top-row">
+          <span class="num">03</span>
+          <span class="dots"><i style="background:#1a1214"></i><i style="background:#d97a86"></i><i style="background:#8c5a4a"></i></span>
+        </div>
+        <div class="mark-wrap">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.25">
+            <g transform="translate(32 32)">
+              <ellipse rx="6.6" ry="13" cy="-15"/>
+              <ellipse rx="6.6" ry="13" cy="-15" transform="rotate(72)"/>
+              <ellipse rx="6.6" ry="13" cy="-15" transform="rotate(144)"/>
+              <ellipse rx="6.6" ry="13" cy="-15" transform="rotate(216)"/>
+              <ellipse rx="6.6" ry="13" cy="-15" transform="rotate(288)"/>
+              <circle r="4.2" fill="currentColor" stroke="none" fill-opacity=".14"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="name">رزانه</h3>
+        <div class="lat">ROZANE</div>
+        <p class="tag">زیبایی که می‌شکفد</p>
+        <div class="foot"><span>گیاهی / رمانتیک</span><span>گلبرگ</span></div>
+      </div>
+
+      <!-- 4 avin -->
+      <div class="logo-card">
+        <div class="top-row">
+          <span class="num">04</span>
+          <span class="dots"><i style="background:#101418"></i><i style="background:#9db4a8"></i><i style="background:#c9a227"></i></span>
+        </div>
+        <div class="mark-wrap">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+            <path d="M13 54 32 10l19 44"/>
+            <path d="M21 39h22"/>
+            <path d="M32 10l5.4 13.2L32 29l-5.4-5.8Z" fill="currentColor" fill-opacity=".12"/>
+          </svg>
+        </div>
+        <h3 class="name">آوین</h3>
+        <div class="lat">AVIN</div>
+        <p class="tag">اصالت، در هر جزئیات</p>
+        <div class="foot"><span>مدرن / اصیل</span><span>مونوگرام A</span></div>
+      </div>
+
+      <!-- 5 nila -->
+      <div class="logo-card">
+        <div class="top-row">
+          <span class="num">05</span>
+          <span class="dots"><i style="background:#0e1a22"></i><i style="background:#7fb7c6"></i><i style="background:#d4af37"></i></span>
+        </div>
+        <div class="mark-wrap">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M32 6c8.6 12.4 15 20.7 15 29.2A15 15 0 1 1 17 35.2C17 26.7 23.4 18.4 32 6Z"/>
+            <path d="M32 45c-7 0-11.5-4.6-11.5-11.5 4.6 0 9 2.3 11.5 6.7 2.5-4.4 6.9-6.7 11.5-6.7C43.5 40.4 39 45 32 45Z" fill="currentColor" fill-opacity=".1"/>
+          </svg>
+        </div>
+        <h3 class="name">نیلا</h3>
+        <div class="lat">NILA</div>
+        <p class="tag">رنگی از خودت</p>
+        <div class="foot"><span>آبرسان / تازه</span><span>قطره + نیلوفر</span></div>
+      </div>
+
+      <!-- 6 arisa -->
+      <div class="logo-card">
+        <div class="top-row">
+          <span class="num">06</span>
+          <span class="dots"><i style="background:#1b1420"></i><i style="background:#c78bc9"></i><i style="background:#e0b04a"></i></span>
+        </div>
+        <div class="mark-wrap">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+            <path d="M32 3 41 23 61 32 41 41 32 61 23 41 3 32 23 23Z"/>
+            <path d="M32 17 37 27 47 32 37 37 32 47 27 37 17 32 27 27Z" fill="currentColor" fill-opacity=".08"/>
+            <circle cx="32" cy="32" r="2.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3 class="name">آریسا</h3>
+        <div class="lat">ARISA</div>
+        <p class="tag">هر روز، نسخه‌ی بهتر خودت</p>
+        <div class="foot"><span>جوان / درخشان</span><span>ستاره‌ی هشت‌پر</span></div>
+      </div>
+
+      <!-- 7 tara -->
+      <div class="logo-card">
+        <div class="top-row">
+          <span class="num">07</span>
+          <span class="dots"><i style="background:#12100e"></i><i style="background:#d9b26a"></i><i style="background:#8a7c6a"></i></span>
+        </div>
+        <div class="mark-wrap">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+            <path d="M32 4c2.2 13.6 10.4 21.8 24 28-13.6 6.2-21.8 14.4-24 28-2.2-13.6-10.4-21.8-24-28 13.6-6.2 21.8-14.4 24-28Z"/>
+            <circle cx="32" cy="32" r="2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3 class="name">تارا</h3>
+        <div class="lat">TARA</div>
+        <p class="tag">درخشش از درون</p>
+        <div class="foot"><span>مینیمال / کلاسیک</span><span>ستاره</span></div>
+      </div>
+
+      <!-- 8 parmis -->
+      <div class="logo-card">
+        <div class="top-row">
+          <span class="num">08</span>
+          <span class="dots"><i style="background:#151210"></i><i style="background:#b08968"></i><i style="background:#c9a227"></i></span>
+        </div>
+        <div class="mark-wrap">
+          <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+            <circle cx="32" cy="32" r="24"/>
+            <path d="M26 47V18h8.5a9.5 9.5 0 0 1 0 19H26"/>
+            <circle cx="47" cy="17" r="2.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3 class="name">پارمیس</h3>
+        <div class="lat">PARMIS</div>
+        <p class="tag">زیبایی، امضای توست</p>
+        <div class="foot"><span>کلاسیک مدرن</span><span>مونوگرام P</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- applications -->
+  <div class="section">
+    <div class="sec-head">
+      <div>
+        <h2>روی محصول و قفسه</h2>
+        <p>اجرای پیشنهاد اصلی «لومینا» روی ساک خرید، جعبه، کارت ویزیت و پست شبکه‌های اجتماعی</p>
+      </div>
+      <div class="index"><b>LUMINA</b> / Applications</div>
+    </div>
+
+    <div class="apps">
+      <div class="app">
+        <div class="stage">
+          <div class="bag">
+            <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+              <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z"/>
+              <path d="M32 19 35.5 28.5 45 32 35.5 35.5 32 45 28.5 35.5 19 32 28.5 28.5Z" fill="currentColor" fill-opacity=".08"/>
+            </svg>
+            <span class="word">لومینا</span>
+            <span class="lat">LUMINA</span>
+          </div>
+        </div>
+        <div class="cap">ساک خرید<small>Paper bag · cream</small></div>
+      </div>
+
+      <div class="app">
+        <div class="stage">
+          <div class="box">
+            <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+              <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z"/>
+              <circle cx="32" cy="32" r="2.2" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="word">لومینا</span>
+            <span class="line"></span>
+            <span class="lat">LUMINA · TEHRAN</span>
+          </div>
+        </div>
+        <div class="cap">جعبه محصول<small>Rigid box · ink + gold</small></div>
+      </div>
+
+      <div class="app">
+        <div class="stage">
+          <div class="bizcard">
+            <div class="row">
+              <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+                <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z"/>
+              </svg>
+              <span class="lat">LUMINA</span>
+            </div>
+            <div>
+              <div class="word">لومینا</div>
+              <div class="lat" style="margin-top:3px">Beauty &amp; Care</div>
+            </div>
+            <div class="row" style="align-items:flex-end">
+              <div class="info">تهران، خیابان ولیعصر<br/>۰۹۱۲۰۰۰۰۰۰۰</div>
+              <div class="goldline"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cap">کارت ویزیت<small>Business card · ink</small></div>
+      </div>
+
+      <div class="app">
+        <div class="stage">
+          <div class="post">
+            <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+              <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z"/>
+              <path d="M32 19 35.5 28.5 45 32 35.5 35.5 32 45 28.5 35.5 19 32 28.5 28.5Z" fill="currentColor" fill-opacity=".08"/>
+            </svg>
+            <span class="word">لومینا</span>
+            <span class="tag">درخشش، از خودت شروع می‌شود</span>
+            <span class="foot">LUMINA · BEAUTY</span>
+          </div>
+        </div>
+        <div class="cap">پست اینستاگرام<small>Social · 1080 × 1350</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- identity -->
+  <div class="identity">
+    <div class="panel">
+      <h3>Palette / پالت رنگ</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="color" style="background:#14110f"></div><div class="code"><b>Ink</b><span>#14110F</span></div></div>
+        <div class="swatch"><div class="color" style="background:#f6f0e8"></div><div class="code"><b>Cream</b><span>#F6F0E8</span></div></div>
+        <div class="swatch"><div class="color" style="background:#e8b4a2"></div><div class="code"><b>Rose</b><span>#E8B4A2</span></div></div>
+        <div class="swatch"><div class="color" style="background:#c7a24a"></div><div class="code"><b>Gold</b><span>#C7A24A</span></div></div>
+        <div class="swatch"><div class="color" style="background:#fffdf9"></div><div class="code"><b>Paper</b><span>#FFFDF9</span></div></div>
+      </div>
+      <div class="voice">
+        <span>مینیمال و آرام</span>
+        <span>گرم و انسانی</span>
+        <span>مطمئن، بدون شلوغی</span>
+        <span>لوکسِ در دسترس</span>
+      </div>
+      <p class="note">نسبت رنگ: ۷۰٪ کرم، ۲۰٪ مشکی، ۱۰٪ رز و طلایی. طلایی فقط در جزئیات و نشان‌ها استفاده می‌شود.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Typography / تایپوگرافی</h3>
+      <div class="type-row">
+        <span class="label">فارسی — عنوان</span>
+        <span class="sample-fa">زیبایی، از درون می‌درخشد</span>
+        <span class="weights">Vazirmatn 700</span>
+      </div>
+      <div class="type-row">
+        <span class="label">فارسی — متن</span>
+        <span class="sample-fa" style="font-size:17px;font-weight:400;color:var(--ink-2)">محصولات اصل، با ضمانت اصالت کالا</span>
+        <span class="weights">Vazirmatn 400</span>
+      </div>
+      <div class="type-row">
+        <span class="label">لاتین — لوگو</span>
+        <span class="sample-en">LUMINA</span>
+        <span class="weights">DM Sans 500</span>
+      </div>
+      <p class="note">کشیدگی حروف فارسی در لوگو کمی بیشتر از متن‌های سایت است تا امضای بصری برند شکل بگیرد؛ در بدنه از وزن ۴۰۰ و ۵۰۰ استفاده می‌شود.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>لومینا</b> — پیشنهاد هویت بصری برای فروشگاه آرایشی و بهداشتی</span>
+    <span>۸ گزینه · ۱ پیشنهاد اصلی</span>
+  </div>
+  <p class="note" style="margin-top:10px">پیش از ثبت نهایی، نام و علامت تجاری را در سامانه مالکیت صنعتی و دامنه‌های مرتبط استعلام کنید. این برد برای بررسی جهت طراحی است.</p>
+
+</div>
+</body>
+</html>

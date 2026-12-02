@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  html{width:1200px;height:400px;overflow:hidden;background:linear-gradient(115deg,#ffe9e4 0%,#ffe2e5 46%,#ffd9d2 100%)}
+  @font-face { font-family: Vazirmatn; src: url('/fonts/Regular.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: Vazirmatn; src: url('/fonts/Medium.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: Vazirmatn; src: url('/fonts/Bold.woff2') format('woff2'); font-weight: 700; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{position:absolute;left:0;top:0;width:1200px;height:400px;overflow:hidden;font-family:Vazirmatn,sans-serif;background:linear-gradient(115deg,#ffe9e4 0%,#ffe2e5 46%,#ffd9d2 100%)}
+  .blob{position:absolute;border-radius:50%}
+  .b1{width:420px;height:420px;background:radial-gradient(circle at 40% 40%,#ffd2d5,#ffb9bf);opacity:.65;top:-190px;right:-100px}
+  .b2{width:340px;height:340px;background:radial-gradient(circle at 40% 40%,#ffe5cf,#ffc9ad);opacity:.65;bottom:-190px;left:120px}
+  .ring{position:absolute;width:300px;height:300px;border:1.5px solid rgba(194,0,0,.16);border-radius:50%;top:-120px;left:210px}
+  .wrap{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 72px;gap:40px}
+  .text{max-width:640px}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .brand .name{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1}
+  .brand .lat{font-size:7px;letter-spacing:.4em;color:#7d6b66;margin-top:5px;display:block}
+  h1{font-size:38px;font-weight:700;line-height:1.35;color:#14110f;letter-spacing:-.02em}
+  p{font-size:15px;line-height:1.9;color:#6a5a55;margin-top:8px}
+  .handle{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#14110f;color:#fff;border-radius:999px;padding:9px 18px;font-size:14px;letter-spacing:.06em;direction:ltr}
+  .handle svg{width:16px;height:16px}
+  .phone{width:196px;height:330px;border-radius:34px;background:#14110f;padding:8px;box-shadow:0 30px 50px -22px rgba(20,17,15,.5);transform:rotate(-6deg);flex:0 0 auto}
+  .screen{width:100%;height:100%;border-radius:27px;background:#fffaf6;overflow:hidden;display:flex;flex-direction:column}
+  .bar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #f1e5dd}
+  .bar .dot{width:5px;height:5px;border-radius:50%;background:#e8b4a2}
+  .bar .lbl{font-size:8px;letter-spacing:.24em;color:#9a8b83}
+  .grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:8px}
+  .grid img{width:100%;height:100%;object-fit:contain;background:#faf3ee;border-radius:10px;padding:5px}
+  .nav{height:26px;display:flex;align-items:center;justify-content:center;gap:5px}
+  .nav i{width:4px;height:4px;border-radius:50%;background:#e8b4a2;opacity:.5}
+  .nav i.on{opacity:1;width:12px;border-radius:4px}
+</style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="ring"></div>
+  <div class="wrap">
+    <div class="text">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="#14110f" stroke-width="2.6" stroke-linejoin="round">
+          <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z"/>
+          <path d="M32 19 35.5 28.5 45 32 35.5 35.5 32 45 28.5 35.5 19 32 28.5 28.5Z" fill="#14110f" fill-opacity=".1" stroke-width="1.3"/>
+        </svg>
+        <div>
+          <div class="name">لومینا</div>
+          <span class="lat">L U M I N A</span>
+        </div>
+      </div>
+      <h1>ما را در اینستاگرام دنبال کنید</h1>
+      <p>تازه‌ترین محصولات، تخفیف‌های ویژه و نکات زیبایی را اول از همه ببینید.</p>
+      <span class="handle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        @lumina
+      </span>
+    </div>
+
+    <div class="phone">
+      <div class="screen">
+        <div class="bar"><span class="dot"></span><span class="lbl">LUMINA</span><span class="dot"></span></div>
+        <div class="grid">
+          <img src="/img/products/sheglam-blush.jpg" alt="" />
+          <img src="/img/products/kiko-blush.jpg" alt="" />
+          <img src="/img/products/beaulis-shadow.jpg" alt="" />
+          <img src="/img/products/maybelline-mascara.jpg" alt="" />
+        </div>
+        <div class="nav"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

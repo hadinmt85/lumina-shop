@@ -27,8 +27,6 @@ export function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const lastY = useRef(0);
   const searchInput = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
 
@@ -40,11 +38,7 @@ export function Header() {
 
   useEffect(() => {
     function onScroll() {
-      const y = window.scrollY;
-      setScrolled(y > 12);
-      if (y > 260 && y > lastY.current + 6) setHidden(true);
-      else if (y < lastY.current - 6) setHidden(false);
-      lastY.current = y;
+      setScrolled(window.scrollY > 12);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -100,9 +94,9 @@ export function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 border-b border-line/70 bg-[var(--c-header)] backdrop-blur-xl transition-transform duration-300 ${
-          hidden ? "-translate-y-full" : "translate-y-0"
-        } ${scrolled ? "shadow-[0_6px_24px_-18px_rgba(0,0,0,0.35)]" : ""}`}
+        className={`sticky top-0 z-50 border-b border-line/70 bg-[var(--c-header)] backdrop-blur-xl ${
+          scrolled ? "shadow-[0_6px_24px_-18px_rgba(0,0,0,0.35)]" : ""
+        }`}
       >
         <div className="container-x">
           <div className="grid h-[58px] grid-cols-[1fr_auto_1fr] items-center gap-2 lg:flex lg:h-[64px] lg:gap-5">
